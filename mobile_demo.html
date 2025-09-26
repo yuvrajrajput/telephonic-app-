@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🇮🇳 Vodafone Idea Hindi AI Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 10px;
+        }
+        
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 20px;
+        }
+        
+        .demo-section {
+            margin-bottom: 25px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #ff6b6b;
+        }
+        
+        .demo-section h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        
+        .demo-section p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        .button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 10px 0;
+            transition: transform 0.2s;
+        }
+        
+        .button:hover {
+            transform: translateY(-2px);
+        }
+        
+        .button:active {
+            transform: translateY(0);
+        }
+        
+        .status {
+            padding: 10px;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-size: 14px;
+        }
+        
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .status.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        
+        .input-group {
+            margin: 15px 0;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: bold;
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        
+        .input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .script-display {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        .script-display h4 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .script-display p {
+            color: #666;
+            margin-bottom: 8px;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+            color: #666;
+            font-size: 12px;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🇮🇳 Vodafone Idea</h1>
+            <p>Hindi AI Voice System Demo</p>
+        </div>
+        
+        <div class="content">
+            <!-- System Status -->
+            <div class="demo-section">
+                <h3>📡 System Status</h3>
+                <div id="systemStatus" class="status info">
+                    Testing connection...
+                </div>
+                <button class="button" onclick="testSystem()">🧪 Test Hindi AI System</button>
+            </div>
+            
+            <!-- Make Call -->
+            <div class="demo-section">
+                <h3>📞 Make Hindi AI Call</h3>
+                <div class="input-group">
+                    <label>Customer Name:</label>
+                    <input type="text" id="customerName" placeholder="Enter customer name" value="Demo Customer">
+                </div>
+                <div class="input-group">
+                    <label>Phone Number:</label>
+                    <input type="tel" id="customerPhone" placeholder="+919876543210" value="+919876543210">
+                </div>
+                <button class="button" onclick="makeCall()">📞 Start Hindi AI Call</button>
+                <div id="callStatus"></div>
+            </div>
+            
+            <!-- Script Display -->
+            <div class="demo-section">
+                <h3>📋 Vodafone Idea Script</h3>
+                <div class="script-display">
+                    <h4>🎯 Greeting:</h4>
+                    <p>आप Vodafone Idea से बोल रहे हैं, मैं सारा बात कर रही हूँ। क्या मैं आपसे 2 मिनट बात कर सकती हूँ?</p>
+                    
+                    <h4>💼 Main Offer:</h4>
+                    <p>सर/मैडम, अब हम प्रीपेड ग्राहकों को पोस्टपेड कनेक्शन दे रहे हैं... आप अपनी पूरी फैमिली के लिए सिर्फ ₹999 में 5 पोस्टपेड कनेक्शन ले सकते हैं...</p>
+                    
+                    <h4>🎁 Benefits:</h4>
+                    <p>Amazon Prime मुफ़्त, Mobile Shield, Vodafone Play, 200 GB डेटा, और बहुत कुछ!</p>
+                </div>
+                <button class="button" onclick="loadScript()">📥 Load Full Script</button>
+            </div>
+            
+            <!-- Call History -->
+            <div class="demo-section">
+                <h3>📊 Call History</h3>
+                <button class="button" onclick="loadCallHistory()">📈 View Call Analytics</button>
+                <div id="callHistory"></div>
+            </div>
+            
+            <!-- Loading Indicator -->
+            <div id="loading" class="loading">
+                <div class="spinner"></div>
+                <p>Processing...</p>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>🇮🇳 Vodafone Idea Hindi AI Voice System</p>
+            <p>Ready for production use with Exotel integration</p>
+        </div>
+    </div>
+
+    <script>
+        const SERVER_URL = 'http://192.168.1.56:5000';
+        
+        function showLoading() {
+            document.getElementById('loading').style.display = 'block';
+        }
+        
+        function hideLoading() {
+            document.getElementById('loading').style.display = 'none';
+        }
+        
+        function showStatus(elementId, message, type = 'info') {
+            const element = document.getElementById(elementId);
+            element.className = `status ${type}`;
+            element.textContent = message;
+        }
+        
+        async function testSystem() {
+            showLoading();
+            showStatus('systemStatus', 'Testing Hindi AI system...', 'info');
+            
+            try {
+                const response = await fetch(`${SERVER_URL}/api/hindi-ai/test`);
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showStatus('systemStatus', `✅ System working! AI Response: ${data.ai_response || 'Ready'}`, 'success');
+                } else {
+                    showStatus('systemStatus', `❌ Test failed: ${data.error || 'Unknown error'}`, 'error');
+                }
+            } catch (error) {
+                showStatus('systemStatus', `❌ Connection error: ${error.message}`, 'error');
+            } finally {
+                hideLoading();
+            }
+        }
+        
+        async function makeCall() {
+            const customerName = document.getElementById('customerName').value;
+            const customerPhone = document.getElementById('customerPhone').value;
+            
+            if (!customerPhone) {
+                showStatus('callStatus', '❌ Please enter a phone number', 'error');
+                return;
+            }
+            
+            showLoading();
+            showStatus('callStatus', 'Initiating Hindi AI call...', 'info');
+            
+            try {
+                const response = await fetch(`${SERVER_URL}/api/hindi-ai/call`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        name: customerName,
+                        phone: customerPhone
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showStatus('callStatus', `✅ Call initiated! Call ID: ${data.call_sid || 'N/A'}`, 'success');
+                } else {
+                    showStatus('callStatus', `❌ Call failed: ${data.error || 'Unknown error'}`, 'error');
+                }
+            } catch (error) {
+                showStatus('callStatus', `❌ Error: ${error.message}`, 'error');
+            } finally {
+                hideLoading();
+            }
+        }
+        
+        async function loadScript() {
+            showLoading();
+            
+            try {
+                const response = await fetch(`${SERVER_URL}/api/hindi-ai/script`);
+                const script = await response.json();
+                
+                if (response.ok) {
+                    let scriptHtml = '<div class="script-display">';
+                    for (const [key, value] of Object.entries(script)) {
+                        scriptHtml += `<h4>${key.replace('_', ' ').toUpperCase()}:</h4>`;
+                        scriptHtml += `<p>${value}</p>`;
+                    }
+                    scriptHtml += '</div>';
+                    
+                    document.querySelector('.demo-section:nth-child(3) .script-display').innerHTML = scriptHtml;
+                    showStatus('systemStatus', '✅ Script loaded successfully!', 'success');
+                } else {
+                    showStatus('systemStatus', '❌ Failed to load script', 'error');
+                }
+            } catch (error) {
+                showStatus('systemStatus', `❌ Error: ${error.message}`, 'error');
+            } finally {
+                hideLoading();
+            }
+        }
+        
+        async function loadCallHistory() {
+            showLoading();
+            
+            try {
+                const response = await fetch(`${SERVER_URL}/api/hindi-ai/calls`);
+                const calls = await response.json();
+                
+                if (response.ok) {
+                    let historyHtml = '<div class="script-display">';
+                    if (calls.length > 0) {
+                        historyHtml += `<h4>📊 Call Analytics:</h4>`;
+                        historyHtml += `<p>Total Calls: ${calls.length}</p>`;
+                        
+                        const completed = calls.filter(c => c.step === 'closing_positive' || c.step === 'closing_negative').length;
+                        const interested = calls.filter(c => c.step === 'closing_positive').length;
+                        const successRate = calls.length > 0 ? Math.round((interested / calls.length) * 100) : 0;
+                        
+                        historyHtml += `<p>Completed: ${completed}</p>`;
+                        historyHtml += `<p>Interested: ${interested}</p>`;
+                        historyHtml += `<p>Success Rate: ${successRate}%</p>`;
+                    } else {
+                        historyHtml += `<p>No calls found. Make a test call to see analytics!</p>`;
+                    }
+                    historyHtml += '</div>';
+                    
+                    document.getElementById('callHistory').innerHTML = historyHtml;
+                    showStatus('systemStatus', '✅ Call history loaded!', 'success');
+                } else {
+                    showStatus('systemStatus', '❌ Failed to load call history', 'error');
+                }
+            } catch (error) {
+                showStatus('systemStatus', `❌ Error: ${error.message}`, 'error');
+            } finally {
+                hideLoading();
+            }
+        }
+        
+        // Auto-test system on page load
+        window.onload = function() {
+            testSystem();
+        };
+    </script>
+</body>
+</html>

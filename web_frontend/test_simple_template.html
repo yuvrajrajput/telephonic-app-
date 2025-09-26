@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Simple Test{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Simple Test</h1>
+    <button class="btn btn-primary" onclick="testFunction()">Test Button</button>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function testFunction() {
+    alert('Test function works!');
+}
+</script>
+{% endblock %}
+
+

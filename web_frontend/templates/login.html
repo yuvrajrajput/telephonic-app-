@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Telephonic App</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+<body class="login-body">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div class="row">
+                    <!-- Left Card - System Info -->
+                    <div class="col-md-6">
+                        <div class="card login-info-card">
+                            <div class="card-body">
+                                <div class="text-center mb-4">
+                                    <div class="system-icon">
+                                        <i class="fas fa-phone-alt"></i>
+                                    </div>
+                                    <h3 class="card-title">Telephonic App</h3>
+                                </div>
+                                
+                                <p class="system-description">
+                                    Sign in to access your workspace. Choose <strong>Admin</strong> to manage contacts, run DND checks, and view reports, or <strong>Agent</strong> to work your call queue.
+                                </p>
+                                
+                                <div class="feature-boxes">
+                                    <div class="feature-box">
+                                        <div class="feature-icon">
+                                            <i class="fas fa-shield-alt"></i>
+                                        </div>
+                                        <div class="feature-content">
+                                            <h6>Compliance</h6>
+                                            <p>DND Scrub Ready</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="feature-box">
+                                        <div class="feature-icon">
+                                            <i class="fas fa-bolt"></i>
+                                        </div>
+                                        <div class="feature-content">
+                                            <h6>Productivity</h6>
+                                            <p>One-click Calling</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Right Card - Login Form -->
+                    <div class="col-md-6">
+                        <div class="card login-form-card">
+                            <div class="card-body">
+                                <h4 class="card-title mb-4">Login</h4>
+                                
+                                {% if error %}
+                                <div class="alert alert-danger" role="alert">
+                                    <i class="fas fa-exclamation-triangle me-2"></i>{{ error }}
+                                </div>
+                                {% endif %}
+                                
+                                <form method="POST">
+                                    <div class="mb-3">
+                                        <label for="username" class="form-label">Email or username</label>
+                                        <input type="text" class="form-control" id="username" name="username" placeholder="you@company.com" required>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="password" class="form-label">Password</label>
+                                        <input type="password" class="form-control" id="password" name="password" placeholder="••••••••" required>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <a href="#" class="text-primary">Forgot password?</a>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label class="form-label">Role</label>
+                                        <div class="role-selection">
+                                            <div class="role-option">
+                                                <input type="radio" id="role-agent" name="role" value="agent" checked>
+                                                <label for="role-agent">Agent</label>
+                                            </div>
+                                            <div class="role-option">
+                                                <input type="radio" id="role-admin" name="role" value="admin">
+                                                <label for="role-admin">Admin</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="d-grid mb-3">
+                                        <button type="submit" class="btn btn-primary btn-lg">Continue</button>
+                                    </div>
+                                    
+                                    <div class="text-center">
+                                        <small class="text-muted">
+                                            By continuing, you agree to our <a href="#" class="text-primary">Terms</a> and <a href="#" class="text-primary">Privacy Policy</a>.
+                                        </small>
+                                    </div>
+                                </form>
+                                
+                                <div class="status-tags mt-4">
+                                    <span class="status-tag valid-consent">Valid Consent</span>
+                                    <span class="status-tag dnd-safe">DND Safe</span>
+                                    <span class="status-tag sip-encrypted">SIP Encrypted</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,1066 @@
+{% extends "base.html" %}
+
+{% block title %}Agent Dashboard - Telephonic App{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="mb-0">
+                <i class="fas fa-phone me-2"></i>Agent Dashboard
+            </h1>
+            <div>
+                <button class="btn btn-outline-secondary me-2" onclick="refreshAgentDashboard()" title="Refresh Dashboard Data">
+                    <i class="fas fa-sync-alt me-2"></i>Refresh
+                </button>
+                <span class="text-muted">Welcome, {{ session.user_name }}</span>
+                <button class="btn btn-outline-primary ms-3" onclick="logout()">
+                    <i class="fas fa-sign-out-alt me-2"></i>Logout
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Uploaded Contacts Section -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-upload me-2"></i>Uploaded Contacts
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover" id="uploadedContactsTable">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Phone Number</th>
+                                <th>DND Status</th>
+                                <th>Notes</th>
+                                <th>Assigned To</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td colspan="6" class="text-center">Loading contacts...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Today's Call Queue -->
+<div class="row">
+    <div class="col-12">
+        <div class="card call-queue-card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">
+                    <i class="fas fa-list me-2"></i>Today's Call Queue
+                </h5>
+                <div>
+                    <button class="btn btn-outline-success btn-sm me-2" onclick="simulateActivity()">
+                        <i class="fas fa-play me-2"></i>Simulate Activity
+                    </button>
+                    <button class="btn btn-outline-secondary btn-sm" onclick="refreshQueue()">
+                        <i class="fas fa-sync-alt me-2"></i>Refresh Queue
+                    </button>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover" id="callQueueTable">
+                        <thead>
+                            <tr>
+                                <th>Customer</th>
+                                <th>Phone Number</th>
+                                <th>Status</th>
+                                <th>Notes</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Call queue will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Exported Data Section -->
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">
+                    <i class="fas fa-download me-2"></i>Exported Data View
+                </h5>
+                <button class="btn btn-outline-primary btn-sm" onclick="loadExportedData()">
+                    <i class="fas fa-sync-alt me-2"></i>Refresh Data
+                </button>
+            </div>
+            <div class="card-body">
+                <!-- Agent Performance Summary -->
+                <div class="row mb-4">
+                    <div class="col-md-3">
+                        <div class="card bg-light">
+                            <div class="card-body text-center">
+                                <h6 class="card-title text-muted">My Calls Made</h6>
+                                <h4 class="text-primary" id="myCallsMade">0</h4>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card bg-light">
+                            <div class="card-body text-center">
+                                <h6 class="card-title text-muted">Avg Duration</h6>
+                                <h4 class="text-info" id="myAvgDuration">0m</h4>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card bg-light">
+                            <div class="card-body text-center">
+                                <h6 class="card-title text-muted">Follow-ups</h6>
+                                <h4 class="text-warning" id="myFollowUps">0</h4>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card bg-light">
+                            <div class="card-body text-center">
+                                <h6 class="card-title text-muted">Success Rate</h6>
+                                <h4 class="text-success" id="mySuccessRate">0%</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Overview -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <h6>Team Overview</h6>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="card bg-primary text-white">
+                                    <div class="card-body text-center">
+                                        <h6>Total Team Calls</h6>
+                                        <h4 id="teamTotalCalls">0</h4>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card bg-success text-white">
+                                    <div class="card-body text-center">
+                                        <h6>Team Interested</h6>
+                                        <h4 id="teamInterested">0</h4>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card bg-info text-white">
+                                    <div class="card-body text-center">
+                                        <h6>Team Follow-ups</h6>
+                                        <h4 id="teamFollowUps">0</h4>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Call History -->
+                <div class="row">
+                    <div class="col-12">
+                        <h6>My Recent Call History</h6>
+                        <div class="table-responsive">
+                            <table class="table table-sm table-hover" id="callHistoryTable">
+                                <thead>
+                                    <tr>
+                                        <th>Contact</th>
+                                        <th>Phone</th>
+                                        <th>Outcome</th>
+                                        <th>Duration</th>
+                                        <th>Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Call history will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Call Handling Modal -->
+<div class="modal fade" id="callHandlingModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-phone me-2"></i>Call Handling
+                </h5>
+                <button type="button" class="btn btn-danger" onclick="endCall()">
+                    <i class="fas fa-phone-slash me-2"></i>End Call
+                </button>
+            </div>
+            <div class="modal-body">
+                <!-- Customer Details -->
+                <div class="row mb-4">
+                    <div class="col-md-8">
+                        <h4 id="callerName">Customer Name</h4>
+                        <p class="text-muted mb-1">Phone: <span id="callerPhone">+91 00000 00000</span></p>
+                        <p class="text-muted mb-0">Previous Notes: <span id="previousNotes">No previous notes</span></p>
+                    </div>
+                    <div class="col-md-4 text-end">
+                        <span class="badge bg-primary fs-6" id="callStatus">In Progress</span>
+                        <p class="text-muted mb-0">Call Duration: <span id="callDuration">00:00:00</span></p>
+                    </div>
+                </div>
+
+                <!-- Call Controls -->
+                <div class="row mb-4">
+                    <div class="col-12 text-center">
+                        <div class="call-controls">
+                            <button class="btn btn-outline-danger btn-lg rounded-circle me-3" onclick="toggleRecording()">
+                                <i class="fas fa-stop"></i>
+                            </button>
+                            <button class="btn btn-outline-primary btn-lg rounded-circle me-3" onclick="toggleMute()">
+                                <i class="fas fa-microphone"></i>
+                            </button>
+                            <button class="btn btn-outline-secondary btn-lg rounded-circle" onclick="holdCall()">
+                                <i class="fas fa-pause"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Call Recording & Live Status -->
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h6 class="mb-0">Call Recording</h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="recording-waveform">
+                                    <div class="waveform-placeholder">
+                                        <i class="fas fa-waveform-lines fa-2x text-muted"></i>
+                                        <p class="text-muted mt-2">Waveform Playing...</p>
+                                    </div>
+                                </div>
+                                <small class="text-success">
+                                    <i class="fas fa-check-circle me-1"></i>Recording auto-saved to server
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h6 class="mb-0">Live Status</h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="status-updates">
+                                    <div class="status-item">
+                                        <i class="fas fa-check-circle text-success me-2"></i>
+                                        <span>Outgoing call initiated via Twilio</span>
+                                    </div>
+                                    <div class="status-item">
+                                        <i class="fas fa-check-circle text-success me-2"></i>
+                                        <span>Call auto-recorded</span>
+                                    </div>
+                                    <div class="status-item">
+                                        <i class="fas fa-check-circle text-success me-2"></i>
+                                        <span>Status updated to In Progress</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Call Summary Modal -->
+<div class="modal fade" id="callSummaryModal" tabindex="-1" data-bs-backdrop="static">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-clipboard-list me-2"></i>After Call Summary
+                </h5>
+                <button type="button" class="btn btn-primary" onclick="saveCallSummary()">
+                    <i class="fas fa-save me-2"></i>Save & Close
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <!-- Call Recording -->
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h6 class="mb-0">Call Recording</h6>
+                            </div>
+                            <div class="card-body">
+                                <button class="btn btn-outline-primary w-100 mb-3" onclick="playRecording()">
+                                    <i class="fas fa-play me-2"></i>Recording playback UI
+                                </button>
+                                <small class="text-muted">
+                                    <i class="fas fa-cloud me-1"></i>Recording stored securely on cloud
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Transcription -->
+                    <div class="col-md-8">
+                        <div class="card">
+                            <div class="card-header">
+                                <h6 class="mb-0">Transcription</h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="transcription-content" id="transcriptionContent">
+                                    <p><strong>Agent:</strong> Hello, is this Priya Iyer?</p>
+                                    <p><strong>Customer:</strong> Yes, speaking. Who is this?</p>
+                                    <p><strong>Agent:</strong> I'm calling regarding your interest in our product demo...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mt-3">
+                    <!-- Outcome -->
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h6 class="mb-0">Outcome</h6>
+                            </div>
+                            <div class="card-body">
+                                <select class="form-select" id="callOutcome">
+                                    <option value="interested">Interested</option>
+                                    <option value="not_interested">Not Interested</option>
+                                    <option value="follow_up">Follow-up</option>
+                                    <option value="no_answer">No Answer</option>
+                                    <option value="busy">Busy</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Key Points -->
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h6 class="mb-0">Key Points</h6>
+                            </div>
+                            <div class="card-body">
+                                <ul class="list-unstyled" id="keyPoints">
+                                    <li><i class="fas fa-check text-success me-2"></i>Customer asked about pricing details</li>
+                                    <li><i class="fas fa-check text-success me-2"></i>Product brochure requested</li>
+                                    <li><i class="fas fa-check text-success me-2"></i>Objection: Budget concerns</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Manual Notes -->
+                <div class="row mt-3">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h6 class="mb-0">Manual Notes</h6>
+                            </div>
+                            <div class="card-body">
+                                <textarea class="form-control" id="manualNotes" rows="4" placeholder="Add your own notes here..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" onclick="saveCallSummary()">
+                    <i class="fas fa-save me-2"></i>Save Call Summary
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Incoming Call Popup -->
+<div class="modal fade" id="incomingCallModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title">
+                    <i class="fas fa-phone me-2"></i>Incoming Call
+                </h5>
+                <span class="badge bg-light text-success fs-6" id="incomingCallStatus">Ringing...</span>
+            </div>
+            <div class="modal-body">
+                <!-- Caller Info -->
+                <div class="text-center mb-4">
+                    <h4 id="incomingCallerName">Rahul Sharma</h4>
+                    <p class="text-muted mb-1">+91 91234 56788</p>
+                    <p class="text-muted mb-0">Linked Profile: Last status <span class="badge bg-warning">Follow-up</span></p>
+                </div>
+
+                <!-- Call Recording & Live Transcription -->
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h6 class="mb-0">Call Recording</h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="waveform-placeholder">
+                                    <i class="fas fa-waveform-lines fa-2x text-muted"></i>
+                                    <p class="text-muted mt-2">Waveform Placeholder</p>
+                                </div>
+                                <small class="text-success">
+                                    <i class="fas fa-check-circle me-1"></i>Recording in progress...
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h6 class="mb-0">Live Transcription</h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="transcription-live" style="max-height: 150px; overflow-y: auto;">
+                                    <p><strong>Customer:</strong> Hello, I wanted to check about my follow-up call.</p>
+                                    <p><strong>Agent:</strong> Sure, Rahul. Let me pull up your profile...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Customer Profile -->
+                <div class="card">
+                    <div class="card-header">
+                        <h6 class="mb-0">Customer Profile</h6>
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted mb-3">Linked to Rahul Sharma's record with previous notes and call history.</p>
+                        <button class="btn btn-primary" onclick="viewFullProfile()">
+                            <i class="fas fa-user me-2"></i>View Full Profile
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger btn-lg rounded-circle me-3" onclick="rejectCall()">
+                    <i class="fas fa-times"></i>
+                </button>
+                <button type="button" class="btn btn-success btn-lg rounded-circle" onclick="acceptCall()">
+                    <i class="fas fa-check"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Global variables
+let callTimer = null;
+let callStartTime = null;
+let currentCallId = null;
+
+// Initialize page
+document.addEventListener('DOMContentLoaded', function() {
+    loadCallQueue();
+    loadExportedData();
+    loadUploadedContacts();
+    startIncomingCallSimulation();
+});
+
+// Load uploaded contacts
+function loadUploadedContacts() {
+    fetch('/api/agent/uploaded-contacts')
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                updateUploadedContactsTable(data.contacts);
+            }
+        })
+        .catch(error => {
+            console.error('Error loading uploaded contacts:', error);
+        });
+}
+
+// Update uploaded contacts table
+function updateUploadedContactsTable(contacts) {
+    const tbody = document.querySelector('#uploadedContactsTable tbody');
+    if (tbody && contacts) {
+        tbody.innerHTML = '';
+        
+        if (contacts.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted">No contacts uploaded yet</td></tr>';
+            return;
+        }
+        
+        contacts.forEach(contact => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td><strong>${contact.name}</strong></td>
+                <td>${contact.phone_number}</td>
+                <td><span class="badge ${getDNDBadgeClass(contact.dnd_status)}">${contact.dnd_status.toUpperCase()}</span></td>
+                <td><small>${contact.notes || 'No notes'}</small></td>
+                <td>${contact.assigned_agent_name || '<span class="text-muted">Unassigned</span>'}</td>
+                <td>
+                    <select class="form-select form-select-sm" onchange="addToCallQueue(${contact.id}, this.value)">
+                        <option value="">Select Action</option>
+                        <option value="add">Add to My Queue</option>
+                    </select>
+                </td>
+            `;
+            tbody.appendChild(row);
+        });
+    }
+}
+
+// Add contact to call queue
+function addToCallQueue(contactId, action) {
+    if (!action) return;
+    
+    // Add to agent's call queue
+    fetch('/api/agent/add-to-queue', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            contact_id: contactId
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            alert('✅ Contact added to your call queue! Check "Today\'s Call Queue" section below.');
+            loadCallQueue(); // Refresh the call queue
+        } else {
+            alert('❌ Error adding contact to queue: ' + data.error);
+        }
+    })
+    .catch(error => {
+        console.error('Error adding to queue:', error);
+        alert('❌ Error adding contact to queue');
+    });
+    
+    // Reset dropdown
+    event.target.value = '';
+}
+
+// Load call queue
+function loadCallQueue() {
+    fetch('/api/agent/queue')
+        .then(response => response.json())
+        .then(data => {
+            const tbody = document.querySelector('#callQueueTable tbody');
+            tbody.innerHTML = '';
+            
+            if (data.success && data.calls && data.calls.length > 0) {
+                data.calls.forEach(call => {
+                    const row = createCallQueueRow(call);
+                    tbody.appendChild(row);
+                });
+            } else {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="text-center text-muted">
+                            <div class="py-4">
+                                <i class="fas fa-phone-slash fa-3x text-muted mb-3"></i>
+                                <h6>No calls in your queue</h6>
+                                <p class="mb-0">Use the dropdown above to add contacts to your call queue</p>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }
+        })
+        .catch(error => {
+            console.error('Error loading call queue:', error);
+            const tbody = document.querySelector('#callQueueTable tbody');
+            tbody.innerHTML = '<tr><td colspan="5" class="text-center text-danger">Error loading queue</td></tr>';
+        });
+}
+
+// Create call queue row
+function createCallQueueRow(call) {
+    const row = document.createElement('tr');
+    const statusClass = getStatusClass(call.status);
+    const actionButton = getActionButton(call);
+    
+    row.innerHTML = `
+        <td><strong>${call.name}</strong></td>
+        <td>${call.phone_number}</td>
+        <td><span class="badge ${statusClass}">${call.status.toUpperCase()}</span></td>
+        <td><small>${call.notes || 'No notes'}</small></td>
+        <td>${actionButton}</td>
+    `;
+    
+    return row;
+}
+
+// Get status class for styling
+function getStatusClass(status) {
+    const statusMap = {
+        'not_called': 'bg-warning',
+        'in_progress': 'bg-primary',
+        'completed': 'bg-success',
+        'follow_up': 'bg-info',
+        'not_interested': 'bg-danger'
+    };
+    return statusMap[status] || 'bg-secondary';
+}
+
+// Get action button based on status
+function getActionButton(call) {
+    switch(call.status) {
+        case 'pending':
+            return `<button class="btn btn-primary btn-sm" onclick="startCall(${call.id})">
+                        <i class="fas fa-phone me-1"></i>Call Now
+                    </button>`;
+        case 'in_progress':
+            return `<button class="btn btn-warning btn-sm" onclick="resumeCall(${call.id})">
+                        <i class="fas fa-play me-1"></i>Resume
+                    </button>`;
+        case 'completed':
+            return `<button class="btn btn-secondary btn-sm" disabled>
+                        <i class="fas fa-check me-1"></i>Done
+                    </button>`;
+        case 'follow_up':
+            return `<button class="btn btn-info btn-sm" onclick="startCall(${call.id})">
+                        <i class="fas fa-redo me-1"></i>Call Again
+                    </button>`;
+        default:
+            return `<button class="btn btn-primary btn-sm" onclick="startCall(${call.id})">
+                        <i class="fas fa-phone me-1"></i>Call Now
+                    </button>`;
+    }
+}
+
+// Show sample data for demo
+function showSampleData() {
+    const sampleContacts = [
+        {id: 1, name: 'Aakash Verma', phone_number: '+91 90123 45678', status: 'not_called', notes: '—'},
+        {id: 2, name: 'Priya Iyer', phone_number: '+91 93456 78123', status: 'in_progress', notes: 'Callback scheduled tomorrow'},
+        {id: 3, name: 'Neha Singh', phone_number: '+91 98765 43210', status: 'completed', notes: 'Interested - send brochure'},
+        {id: 4, name: 'Rahul Sharma', phone_number: '+91 91234 56788', status: 'follow_up', notes: 'Follow-up next week'}
+    ];
+    
+    const tbody = document.querySelector('#callQueueTable tbody');
+    tbody.innerHTML = '';
+    
+    sampleContacts.forEach(contact => {
+        const row = createCallQueueRow(contact);
+        tbody.appendChild(row);
+    });
+}
+
+// Start a call
+function startCall(callId) {
+    currentCallId = callId;
+    
+    // Get call details from the queue data
+    fetch('/api/agent/queue')
+        .then(response => response.json())
+        .then(data => {
+            if (data.success && data.calls) {
+                const call = data.calls.find(c => c.id === callId);
+                if (call) {
+                    // Update modal with contact details
+                    document.getElementById('callerName').textContent = call.name;
+                    document.getElementById('callerPhone').textContent = call.phone_number;
+                    document.getElementById('previousNotes').textContent = call.notes || 'No previous notes';
+                    
+                    // Show call handling modal
+                    const modal = new bootstrap.Modal(document.getElementById('callHandlingModal'));
+                    modal.show();
+                    
+                    // Start call timer
+                    startCallTimer();
+                    
+                    // Update database - start call
+                    fetch('/api/agent/start-call', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            call_id: callId
+                        })
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            console.log(`Call started successfully: ${call.name} at ${call.phone_number}, Call ID: ${callId}`);
+                            showToast('Call started successfully!', 'success');
+                            loadCallQueue(); // Refresh queue
+                        } else {
+                            console.error('Failed to start call:', data.error);
+                            showToast('Error starting call: ' + data.error, 'error');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error starting call:', error);
+                        showToast('Error starting call: ' + error.message, 'error');
+                    });
+                }
+            }
+        })
+        .catch(error => {
+            console.error('Error getting call details:', error);
+            showToast('Error getting call details', 'error');
+        });
+}
+
+// Resume a call
+function resumeCall(contactId) {
+    // Similar to startCall but for resuming
+    startCall(contactId, 'Customer Name', '+91 00000 00000', 'Previous notes');
+}
+
+// Start call timer
+function startCallTimer() {
+    callStartTime = new Date();
+    callTimer = setInterval(updateCallDuration, 1000);
+}
+
+// Update call duration
+function updateCallDuration() {
+    if (callStartTime) {
+        const now = new Date();
+        const duration = Math.floor((now - callStartTime) / 1000);
+        const hours = Math.floor(duration / 3600);
+        const minutes = Math.floor((duration % 3600) / 60);
+        const seconds = duration % 60;
+        
+        const timeString = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        document.getElementById('callDuration').textContent = timeString;
+    }
+}
+
+// End call
+function endCall() {
+    if (callTimer) {
+        clearInterval(callTimer);
+        callTimer = null;
+    }
+    
+    // Hide call handling modal
+    const callModal = bootstrap.Modal.getInstance(document.getElementById('callHandlingModal'));
+    if (callModal) {
+        callModal.hide();
+    }
+    
+    // Show call summary modal
+    const summaryModal = new bootstrap.Modal(document.getElementById('callSummaryModal'));
+    summaryModal.show();
+    
+    console.log('Call ended');
+}
+
+// Toggle recording
+function toggleRecording() {
+    console.log('Recording toggled');
+}
+
+// Toggle mute
+function toggleMute() {
+    console.log('Mute toggled');
+}
+
+// Hold call
+function holdCall() {
+    console.log('Call held');
+}
+
+// Play recording
+function playRecording() {
+    console.log('Playing recording');
+}
+
+// Save call summary
+function saveCallSummary() {
+    const outcome = document.getElementById('callOutcome').value;
+    const notes = document.getElementById('manualNotes').value;
+    
+    // Calculate duration from timer
+    const duration = callStartTime ? Math.floor((new Date() - callStartTime) / 1000) : 120;
+    
+    // Check if we have a valid call ID
+    if (!currentCallId) {
+        console.error('No currentCallId found:', currentCallId);
+        // Try to get the most recent in-progress call
+        fetch('/api/agent/calls')
+            .then(response => response.json())
+            .then(data => {
+                if (data.success && data.calls.length > 0) {
+                    const inProgressCall = data.calls.find(call => call.status === 'in_progress');
+                    if (inProgressCall) {
+                        currentCallId = inProgressCall.id;
+                        console.log('Found in-progress call:', currentCallId);
+                        // Retry saving with the found call ID
+                        saveCallSummaryWithId(currentCallId, outcome, duration, notes);
+                    } else {
+                        alert('Error: No active call found. Please start a call first.');
+                    }
+                } else {
+                    alert('Error: No active call found. Please start a call first.');
+                }
+            })
+            .catch(error => {
+                console.error('Error fetching calls:', error);
+                alert('Error: No active call found. Please start a call first.');
+            });
+        return;
+    }
+    
+    saveCallSummaryWithId(currentCallId, outcome, duration, notes);
+}
+
+// Helper function to save call summary with specific call ID
+function saveCallSummaryWithId(callId, outcome, duration, notes) {
+    
+    console.log('Saving call summary:', {call_id: callId, outcome, duration, notes});
+    console.log('Current session data:', {user_id: '{{ session.user_id }}', user_role: '{{ session.user_role }}'});
+    
+    // Save to database
+    fetch('/api/agent/end-call', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            call_id: callId,
+            outcome: outcome,
+            duration: duration,
+            notes: notes
+        })
+    })
+    .then(response => {
+        console.log('Response status:', response.status);
+        return response.json();
+    })
+    .then(data => {
+        console.log('Response data:', data);
+        if (data.success) {
+            console.log('Call summary saved successfully:', {outcome, notes, duration});
+            
+            // Hide summary modal
+            const summaryModal = bootstrap.Modal.getInstance(document.getElementById('callSummaryModal'));
+            if (summaryModal) {
+                summaryModal.hide();
+            }
+            
+            // Refresh call queue and uploaded contacts
+            loadCallQueue();
+            loadUploadedContacts();
+            
+            // Show success message
+            alert('Call summary saved successfully!');
+            
+            // Reset call variables
+            currentCallId = null;
+            callStartTime = null;
+        } else {
+            console.error('API Error:', data.error);
+            alert('Error saving call summary: ' + (data.error || 'Unknown error'));
+        }
+    })
+    .catch(error => {
+        console.error('Network Error saving call summary:', error);
+        alert('Error saving call summary: ' + error.message);
+    });
+}
+
+// Refresh queue
+function refreshQueue() {
+    loadCallQueue();
+}
+
+// Refresh Agent Dashboard Function
+function refreshAgentDashboard() {
+    const refreshBtn = document.querySelector('button[onclick="refreshAgentDashboard()"]');
+    const originalText = refreshBtn.innerHTML;
+    
+    // Show loading state
+    refreshBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Refreshing...';
+    refreshBtn.disabled = true;
+    
+    // Refresh all agent dashboard data
+    Promise.all([
+        loadCallQueue(),
+        loadExportedData(),
+        loadUploadedContacts()
+    ]).then(() => {
+        // Show success message
+        showToast('Dashboard refreshed successfully!', 'success');
+    }).catch(error => {
+        console.error('Error refreshing agent dashboard:', error);
+        showToast('Error refreshing dashboard', 'error');
+    }).finally(() => {
+        // Reset button state
+        refreshBtn.innerHTML = originalText;
+        refreshBtn.disabled = false;
+    });
+}
+
+// Logout
+function logout() {
+    window.location.href = '/logout';
+}
+
+// Incoming call simulation
+function startIncomingCallSimulation() {
+    // Simulate incoming call after 30 seconds
+    setTimeout(() => {
+        showIncomingCall();
+    }, 30000);
+}
+
+// Show incoming call popup
+function showIncomingCall() {
+    const modal = new bootstrap.Modal(document.getElementById('incomingCallModal'));
+    modal.show();
+}
+
+// Accept incoming call
+function acceptCall() {
+    const modal = bootstrap.Modal.getInstance(document.getElementById('incomingCallModal'));
+    if (modal) {
+        modal.hide();
+    }
+    
+    // Start call handling
+    startCall(999, 'Rahul Sharma', '+91 91234 56788', 'Follow-up call');
+}
+
+// Reject incoming call
+function rejectCall() {
+    const modal = bootstrap.Modal.getInstance(document.getElementById('incomingCallModal'));
+    if (modal) {
+        modal.hide();
+    }
+    console.log('Call rejected');
+}
+
+// View full profile
+function viewFullProfile() {
+    console.log('Viewing full profile');
+    alert('Full profile view would open here');
+}
+
+// Simulate agent activity
+function simulateActivity() {
+    fetch('/api/agent/simulate-activity', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            alert('Activity simulated! Check the manager dashboard to see the update.');
+            // Refresh the queue to show updated data
+            loadCallQueue();
+            loadExportedData();
+        } else {
+            alert('Error simulating activity: ' + data.error);
+        }
+    })
+    .catch(error => {
+        console.error('Error simulating activity:', error);
+        alert('Error simulating activity');
+    });
+}
+
+// Load exported data for agent view
+function loadExportedData() {
+    fetch('/api/agent/exported-data')
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                updateExportedDataView(data.data);
+            }
+        })
+        .catch(error => {
+            console.error('Error loading exported data:', error);
+        });
+}
+
+// Update exported data view
+function updateExportedDataView(data) {
+    // Update agent stats
+    document.getElementById('myCallsMade').textContent = data.agent_stats.calls_made;
+    document.getElementById('myAvgDuration').textContent = data.agent_stats.avg_duration_minutes + 'm';
+    document.getElementById('myFollowUps').textContent = data.agent_stats.follow_ups;
+    document.getElementById('mySuccessRate').textContent = data.agent_stats.success_rate + '%';
+    
+    // Update team stats
+    document.getElementById('teamTotalCalls').textContent = data.team_stats.total_calls;
+    document.getElementById('teamInterested').textContent = data.team_stats.interested;
+    document.getElementById('teamFollowUps').textContent = data.team_stats.follow_up;
+    
+    // Update call history table
+    const tbody = document.querySelector('#callHistoryTable tbody');
+    tbody.innerHTML = '';
+    
+    if (data.call_history && data.call_history.length > 0) {
+        data.call_history.forEach(call => {
+            const row = document.createElement('tr');
+            const outcomeClass = getOutcomeClass(call.outcome);
+            const duration = Math.floor(call.duration / 60) + 'm ' + (call.duration % 60) + 's';
+            const date = new Date(call.started_at).toLocaleDateString();
+            
+            row.innerHTML = `
+                <td>${call.contact_name}</td>
+                <td>${call.phone_number}</td>
+                <td><span class="badge ${outcomeClass}">${call.outcome || 'N/A'}</span></td>
+                <td>${duration}</td>
+                <td>${date}</td>
+            `;
+            
+            tbody.appendChild(row);
+        });
+    } else {
+        tbody.innerHTML = '<tr><td colspan="5" class="text-center text-muted">No call history available</td></tr>';
+    }
+}
+
+// Get outcome class for styling
+function getOutcomeClass(outcome) {
+    const outcomeMap = {
+        'interested': 'bg-success',
+        'not_interested': 'bg-danger',
+        'follow_up': 'bg-warning'
+    };
+    return outcomeMap[outcome] || 'bg-secondary';
+}
+</script>
+{% endblock %}

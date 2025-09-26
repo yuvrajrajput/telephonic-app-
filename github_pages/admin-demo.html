@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Vodafone Idea Hindi AI System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            color: white !important;
+            font-weight: bold;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-2px);
+        }
+        
+        .metric-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .metric-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .metric-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border: none;
+            border-radius: 25px;
+            padding: 10px 20px;
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #56ab2f, #a8e6cf);
+            border: none;
+            border-radius: 25px;
+            padding: 10px 20px;
+        }
+        
+        .table {
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .table thead th {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+        }
+        
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .status-active {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status-busy {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-offline {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .hindi-ai-section {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .script-display {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-user-shield"></i> Admin Dashboard
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link text-white" href="index.html">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a class="nav-link text-white" href="agent-demo.html">
+                    <i class="fas fa-headset"></i> Agent View
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <!-- Header -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <h1 class="display-6">🇮🇳 Vodafone Idea Admin Dashboard</h1>
+                <p class="lead">Complete management interface for Hindi AI voice system</p>
+            </div>
+        </div>
+
+        <!-- Real-time Metrics -->
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="card metric-card">
+                    <div class="metric-number" id="totalCalls">247</div>
+                    <div class="metric-label">Total Calls Today</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card metric-card">
+                    <div class="metric-number" id="totalMinutes">1,847</div>
+                    <div class="metric-label">Total Minutes</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card metric-card">
+                    <div class="metric-number" id="successRate">68%</div>
+                    <div class="metric-label">Success Rate</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card metric-card">
+                    <div class="metric-number" id="activeAgents">12</div>
+                    <div class="metric-label">Active Agents</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hindi AI Voice System -->
+        <div class="hindi-ai-section">
+            <h3><i class="fas fa-robot"></i> Vodafone Idea Hindi AI Voice System</h3>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <i class="fas fa-microphone fa-3x mb-3"></i>
+                            <h5>Hindi TTS Status</h5>
+                            <span class="status-badge status-active">✅ Active</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <i class="fas fa-brain fa-3x mb-3"></i>
+                            <h5>AI Response</h5>
+                            <span class="status-badge status-active">✅ Working</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <i class="fas fa-phone fa-3x mb-3"></i>
+                            <h5>Exotel Integration</h5>
+                            <span class="status-badge status-active">✅ Connected</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-3">
+                <div class="col-md-6">
+                    <h5>🎯 Make Hindi AI Call</h5>
+                    <div class="mb-3">
+                        <input type="text" class="form-control" placeholder="Customer Name" value="Demo Customer">
+                    </div>
+                    <div class="mb-3">
+                        <input type="tel" class="form-control" placeholder="Phone Number" value="+919876543210">
+                    </div>
+                    <button class="btn btn-light" onclick="makeHindiCall()">
+                        <i class="fas fa-phone"></i> Start Hindi AI Call
+                    </button>
+                </div>
+                <div class="col-md-6">
+                    <h5>📋 Hindi Script Preview</h5>
+                    <div class="script-display">
+                        <strong>Greeting:</strong><br>
+                        आप Vodafone Idea से बोल रहे हैं, मैं सारा बात कर रही हूँ। क्या मैं आपसे 2 मिनट बात कर सकती हूँ?
+                    </div>
+                    <button class="btn btn-light" onclick="showFullScript()">
+                        <i class="fas fa-file-text"></i> View Full Script
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Agent Performance -->
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-chart-line"></i> Agent Performance</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Agent</th>
+                                        <th>Calls Made</th>
+                                        <th>Avg Duration</th>
+                                        <th>Success Rate</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Priya Sharma</strong></td>
+                                        <td>45</td>
+                                        <td>3m 24s</td>
+                                        <td>72%</td>
+                                        <td><span class="status-badge status-active">Active</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Rajesh Kumar</strong></td>
+                                        <td>38</td>
+                                        <td>2m 56s</td>
+                                        <td>68%</td>
+                                        <td><span class="status-badge status-active">Active</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Anita Singh</strong></td>
+                                        <td>42</td>
+                                        <td>3m 12s</td>
+                                        <td>75%</td>
+                                        <td><span class="status-badge status-busy">Busy</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Vikram Patel</strong></td>
+                                        <td>35</td>
+                                        <td>2m 48s</td>
+                                        <td>65%</td>
+                                        <td><span class="status-badge status-active">Active</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-cogs"></i> Quick Actions</h5>
+                    </div>
+                    <div class="card-body">
+                        <button class="btn btn-primary w-100 mb-2" onclick="uploadCustomerData()">
+                            <i class="fas fa-upload"></i> Upload Customer Data
+                        </button>
+                        <button class="btn btn-success w-100 mb-2" onclick="createNewAgent()">
+                            <i class="fas fa-user-plus"></i> Create New Agent
+                        </button>
+                        <button class="btn btn-primary w-100 mb-2" onclick="exportData()">
+                            <i class="fas fa-download"></i> Export Dashboard Data
+                        </button>
+                        <button class="btn btn-success w-100 mb-2" onclick="viewReports()">
+                            <i class="fas fa-chart-bar"></i> View Reports
+                        </button>
+                        <button class="btn btn-primary w-100 mb-2" onclick="systemSettings()">
+                            <i class="fas fa-cog"></i> System Settings
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Call Reviews & History -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-history"></i> Agent Call Reviews & History</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Agent</th>
+                                        <th>Customer</th>
+                                        <th>Phone</th>
+                                        <th>Duration</th>
+                                        <th>Outcome</th>
+                                        <th>Review</th>
+                                        <th>Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Priya Sharma</strong></td>
+                                        <td>Rajesh Kumar</td>
+                                        <td>+91 98765 43210</td>
+                                        <td>4m 32s</td>
+                                        <td><span class="status-badge status-active">Interested</span></td>
+                                        <td>Customer showed interest in postpaid plan. Follow-up scheduled.</td>
+                                        <td>2024-01-15 14:30</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Anita Singh</strong></td>
+                                        <td>Sunita Patel</td>
+                                        <td>+91 87654 32109</td>
+                                        <td>2m 15s</td>
+                                        <td><span class="status-badge status-busy">Busy</span></td>
+                                        <td>Customer was busy, requested callback for evening.</td>
+                                        <td>2024-01-15 14:25</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Rajesh Kumar</strong></td>
+                                        <td>Vikram Singh</td>
+                                        <td>+91 76543 21098</td>
+                                        <td>5m 18s</td>
+                                        <td><span class="status-badge status-active">Interested</span></td>
+                                        <td>Customer interested in family plan. Details sent via SMS.</td>
+                                        <td>2024-01-15 14:20</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal fade" id="scriptModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">📋 Vodafone Idea Hindi Conversation Script</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="script-display">
+                        <h6>🎯 Greeting:</h6>
+                        <p>आप Vodafone Idea से बोल रहे हैं, मैं सारा बात कर रही हूँ। क्या मैं आपसे 2 मिनट बात कर सकती हूँ?</p>
+                        
+                        <h6>💼 Main Offer:</h6>
+                        <p>सर/मैडम, अब हम प्रीपेड ग्राहकों को पोस्टपेड कनेक्शन दे रहे हैं... आप अपनी पूरी फैमिली के लिए सिर्फ ₹999 में 5 पोस्टपेड कनेक्शन ले सकते हैं...</p>
+                        
+                        <h6>🎁 Prime Benefit:</h6>
+                        <p>आप मूवीज़ और टीवी शोज़ तो देखते ही होंगे... तो हम आपको 1 साल के लिए Amazon Prime सब्सक्रिप्शन मुफ़्त देंगे...</p>
+                        
+                        <h6>🛡️ Mobile Shield:</h6>
+                        <p>Mobile Shield के साथ आपको अपने फोन का बीमा और एंटीवायरस प्रोटेक्शन मिलेगा...</p>
+                        
+                        <h6>❓ Closing Question:</h6>
+                        <p>क्या आप इस ऑफर का लाभ लेना चाहेंगे?</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Demo functions
+        function makeHindiCall() {
+            alert('🎉 Hindi AI Call initiated!\n\nThis would normally:\n• Call the customer\n• Use Hindi voice\n• Follow Vodafone Idea script\n• Record conversation\n• Generate lead score');
+        }
+        
+        function showFullScript() {
+            new bootstrap.Modal(document.getElementById('scriptModal')).show();
+        }
+        
+        function uploadCustomerData() {
+            alert('📁 Upload Customer Data\n\nThis would normally:\n• Accept CSV/Excel files\n• Parse customer data\n• Add to agent queue\n• Update dashboard');
+        }
+        
+        function createNewAgent() {
+            alert('👤 Create New Agent\n\nThis would normally:\n• Create agent account\n• Set permissions\n• Assign contacts\n• Generate login credentials');
+        }
+        
+        function exportData() {
+            alert('📊 Export Dashboard Data\n\nThis would normally:\n• Export call history\n• Generate reports\n• Download analytics\n• Create summaries');
+        }
+        
+        function viewReports() {
+            alert('📈 View Reports\n\nThis would normally:\n• Show performance metrics\n• Display analytics\n• Generate insights\n• Create visualizations');
+        }
+        
+        function systemSettings() {
+            alert('⚙️ System Settings\n\nThis would normally:\n• Configure AI settings\n• Set call parameters\n• Manage integrations\n• Update preferences');
+        }
+        
+        // Simulate real-time updates
+        setInterval(() => {
+            const totalCalls = document.getElementById('totalCalls');
+            const currentCalls = parseInt(totalCalls.textContent);
+            totalCalls.textContent = currentCalls + Math.floor(Math.random() * 3);
+            
+            const totalMinutes = document.getElementById('totalMinutes');
+            const currentMinutes = parseInt(totalMinutes.textContent.replace(',', ''));
+            totalMinutes.textContent = (currentMinutes + Math.floor(Math.random() * 20)).toLocaleString();
+        }, 5000);
+    </script>
+</body>
+</html>
